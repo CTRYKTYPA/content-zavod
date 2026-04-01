@@ -3,24 +3,381 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Rise_company - Content management platform to upload, manage drafts, and publish videos to TikTok.">
-  <title>Rise_company - Content Management for TikTok</title>
+  <meta name="description" content="Rise_company is a creator posting dashboard for connecting TikTok, preparing posts, editing captions, and publishing only after explicit user confirmation.">
+  <title>Rise_company | Creator Posting Dashboard</title>
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 640px; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; color: #333; }
-    h1 { font-size: 1.5rem; }
-    p { margin: 0.5rem 0; }
-    a { color: #0566c7; }
-    ul { padding-left: 1.5rem; }
+    :root {
+      --bg: #0d1117;
+      --panel: #111827;
+      --text: #e5eefc;
+      --muted: #9db0d1;
+      --line: rgba(157, 176, 209, 0.16);
+      --brand: #25f4ee;
+      --accent: #fe2c55;
+      --ok: #78f2b3;
+      --shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "SF Pro Text", "Helvetica Neue", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(37, 244, 238, 0.16), transparent 28%),
+        radial-gradient(circle at top right, rgba(254, 44, 85, 0.18), transparent 22%),
+        linear-gradient(180deg, #0b1020 0%, #0d1117 48%, #0a0f19 100%);
+    }
+    a { color: var(--brand); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { width: min(1120px, calc(100% - 32px)); margin: 0 auto; }
+    .hero { padding: 32px 0 72px; }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 0 26px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .brand-mark {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--brand), var(--accent));
+      box-shadow: 0 0 24px rgba(37, 244, 238, 0.45);
+    }
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+    .hero-copy, .hero-card, .feature-card, .legal-card {
+      background: linear-gradient(180deg, rgba(17, 24, 39, 0.92), rgba(11, 17, 29, 0.94));
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+    }
+    .hero-copy { padding: 34px; }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--brand);
+      margin-bottom: 18px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ok);
+    }
+    h1 {
+      font-size: clamp(34px, 6vw, 64px);
+      line-height: 0.98;
+      margin: 0 0 18px;
+      letter-spacing: -0.04em;
+    }
+    .lead {
+      font-size: 18px;
+      line-height: 1.65;
+      color: var(--muted);
+      max-width: 680px;
+      margin: 0 0 28px;
+    }
+    .cta-row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 18px;
+      border-radius: 999px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      transition: 0.2s ease;
+    }
+    .btn-primary {
+      color: #07101b;
+      background: linear-gradient(135deg, var(--brand), #7cfff1);
+    }
+    .btn-secondary {
+      color: var(--text);
+      border-color: var(--line);
+      background: rgba(255, 255, 255, 0.03);
+    }
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .mini-stat {
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--line);
+    }
+    .mini-stat strong {
+      display: block;
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+    .mini-stat span {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .hero-card {
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .flow-title {
+      margin: 0;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+    }
+    .step {
+      padding: 18px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(23, 32, 51, 0.95), rgba(13, 19, 31, 0.98));
+      border: 1px solid var(--line);
+    }
+    .step strong {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 16px;
+    }
+    .step p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 14px;
+    }
+    .section { padding: 0 0 72px; }
+    .section-head { margin-bottom: 18px; }
+    .section-head h2 {
+      font-size: clamp(26px, 3vw, 38px);
+      margin: 0 0 10px;
+      letter-spacing: -0.03em;
+    }
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.7;
+      max-width: 760px;
+    }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .feature-card, .legal-card { padding: 22px; }
+    .feature-card h3, .legal-card h3 {
+      margin: 0 0 10px;
+      font-size: 18px;
+    }
+    .feature-card p, .legal-card p, .legal-card li {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.65;
+      font-size: 14px;
+    }
+    .feature-card ul, .legal-card ul {
+      margin: 14px 0 0;
+      padding-left: 18px;
+    }
+    .feature-card li, .legal-card li { margin-bottom: 8px; }
+    .legal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 18px;
+    }
+    .footer {
+      padding: 0 0 42px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .footer-bar {
+      padding: 22px 24px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.03);
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    code {
+      color: #fff;
+      background: rgba(255,255,255,0.08);
+      border-radius: 8px;
+      padding: 2px 8px;
+    }
+    @media (max-width: 900px) {
+      .hero-grid, .features, .legal-grid, .mini-grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
-  <h1>Rise_company</h1>
-  <p>Content management platform to upload, manage drafts, and publish videos to TikTok after user login.</p>
-  <p><strong>Legal:</strong></p>
-  <ul>
-    <li><a href="privacy.html">Privacy Policy</a></li>
-    <li><a href="terms.html">Terms of Service</a></li>
-  </ul>
-  <p>Project: <a href="https://github.com/CTRYKTYPA/content-zavod">GitHub repository</a></p>
+  <header class="hero">
+    <div class="wrap">
+      <div class="nav">
+        <div class="brand">
+          <span class="brand-mark"></span>
+          <span>Rise_company</span>
+        </div>
+        <nav class="nav-links">
+          <a href="#product">Product</a>
+          <a href="#workflow">Workflow</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
+        </nav>
+      </div>
+
+      <div class="hero-grid">
+        <section class="hero-copy">
+          <div class="kicker">
+            <span class="dot"></span>
+            Creator Workflow for TikTok Review
+          </div>
+          <h1>Creator posting dashboard with explicit user confirmation</h1>
+          <p class="lead">
+            Rise_company helps creators connect their TikTok account, prepare a post, edit caption and hashtags,
+            review visibility settings, and publish only after explicit user confirmation.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="privacy.html">Open Privacy Policy</a>
+            <a class="btn btn-secondary" href="terms.html">Open Terms of Service</a>
+          </div>
+          <div class="mini-grid">
+            <div class="mini-stat">
+              <strong>User-controlled</strong>
+              <span>The creator connects their own TikTok account and explicitly confirms the publish action.</span>
+            </div>
+            <div class="mini-stat">
+              <strong>Editable metadata</strong>
+              <span>The creator reviews and edits caption, hashtags, and posting settings before publishing.</span>
+            </div>
+            <div class="mini-stat">
+              <strong>Status tracking</strong>
+              <span>The dashboard shows publishing progress and final post status after the request is submitted.</span>
+            </div>
+          </div>
+        </section>
+
+        <aside class="hero-card" id="workflow">
+          <p class="flow-title">Review Demo Flow</p>
+          <div class="step">
+            <strong>1. Connect TikTok account</strong>
+            <p>The user signs in with TikTok and grants permissions through the TikTok authorization flow.</p>
+          </div>
+          <div class="step">
+            <strong>2. Prepare post</strong>
+            <p>The user uploads or selects a video, edits caption and hashtags, and reviews privacy settings.</p>
+          </div>
+          <div class="step">
+            <strong>3. Confirm publication</strong>
+            <p>Posting starts only after the user explicitly confirms publication for the selected TikTok account.</p>
+          </div>
+          <div class="step">
+            <strong>4. Track result</strong>
+            <p>The product shows publish progress and final status after the request is processed.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" id="product">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>What the product does</h2>
+          <p>
+            Rise_company is a lightweight creator dashboard for preparing and publishing short-form video content.
+            It is designed around account connection, post preparation, explicit approval, and post status tracking.
+          </p>
+        </div>
+        <div class="features">
+          <article class="feature-card">
+            <h3>Account connection</h3>
+            <p>The creator signs in with TikTok and connects their own account through the official auth flow.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Post preparation</h3>
+            <p>The creator reviews the selected account, edits caption and hashtags, and confirms privacy settings before posting.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Controlled publishing</h3>
+            <p>The system sends a publish request only after explicit user action and keeps a visible posting state for review.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Review support pages</h2>
+          <p>
+            Use these pages in TikTok Developer settings for Website URL, Privacy Policy URL, and Terms of Service URL.
+            This site is static and works well on GitHub Pages.
+          </p>
+        </div>
+        <div class="legal-grid">
+          <article class="legal-card">
+            <h3>Privacy Policy</h3>
+            <p>Explains what account data, content metadata, and technical logs are processed by the service.</p>
+            <ul>
+              <li><a href="privacy.html">Open privacy policy page</a></li>
+            </ul>
+          </article>
+          <article class="legal-card">
+            <h3>Terms of Service</h3>
+            <p>Explains the creator's responsibilities, service limitations, and compliance expectations.</p>
+            <ul>
+              <li><a href="terms.html">Open terms of service page</a></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-bar">
+        <span>Project repository: <a href="https://github.com/CTRYKTYPA/content-zavod">github.com/CTRYKTYPA/content-zavod</a></span>
+        <span>GitHub Pages format: <code>https://&lt;username&gt;.github.io/&lt;repo&gt;/</code></span>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
