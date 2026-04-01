@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TikTok authorization screen for Rise_company review flow.">
+  <title>Rise_company | TikTok Authorization</title>
+  <style>
+    :root { --bg:#0b1020; --panel:#121a2f; --line:rgba(148,163,184,.18); --text:#eef4ff; --muted:#9db0d1; --brand:#25f4ee; --accent:#fe2c55; --ok:#7af0b8; }
+    *{box-sizing:border-box} body{margin:0;font-family:"Segoe UI","Helvetica Neue",sans-serif;color:var(--text);background:radial-gradient(circle at top left,rgba(37,244,238,.12),transparent 26%),radial-gradient(circle at top right,rgba(254,44,85,.12),transparent 20%),linear-gradient(180deg,#08101d 0%,#0b1020 100%)}
+    a{color:var(--brand);text-decoration:none} a:hover{text-decoration:underline}
+    .wrap{width:min(940px,calc(100% - 32px));margin:0 auto;padding:28px 0 40px}
+    .nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:16px}.brand{display:inline-flex;align-items:center;gap:12px;font-weight:700}.mark{width:14px;height:14px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--accent))}
+    .panel{background:linear-gradient(180deg,rgba(18,26,47,.96),rgba(12,18,34,.96));border:1px solid var(--line);border-radius:24px;padding:28px;box-shadow:0 24px 70px rgba(0,0,0,.34)}
+    .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:var(--brand);margin-bottom:14px}.dot{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+    h1{font-size:clamp(30px,4.8vw,52px);line-height:.98;margin:0 0 14px;letter-spacing:-.04em}.lead{margin:0;color:var(--muted);line-height:1.7;font-size:16px}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}.card{padding:20px;border-radius:20px;border:1px solid var(--line);background:rgba(255,255,255,.03)}.card h2{margin:0 0 10px;font-size:20px;letter-spacing:-.02em}.card p{margin:0;color:var(--muted);font-size:14px;line-height:1.65}
+    .list{display:grid;gap:10px;margin-top:16px}.item{padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.03)}.item strong{display:block;margin-bottom:6px;font-size:14px}.item span{font-size:13px;color:var(--muted);line-height:1.55}
+    .btn-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:999px;border:1px solid transparent;font-weight:600;font-size:14px;cursor:pointer;text-decoration:none}.btn-primary{background:linear-gradient(135deg,var(--brand),#8afcf4);color:#05111a}.btn-secondary{background:rgba(255,255,255,.04);border-color:var(--line);color:var(--text)}
+    .notice{margin-top:18px;padding:14px 16px;border-radius:16px;border:1px solid rgba(122,240,184,.24);background:rgba(122,240,184,.08);color:#dfffee;font-size:14px;line-height:1.6}
+    @media (max-width:860px){.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="nav">
+      <div class="brand"><span class="mark"></span><span>Rise_company</span></div>
+      <a href="index.html">Back to landing</a>
+    </div>
+
+    <div class="panel">
+      <div class="eyebrow"><span class="dot"></span>TikTok authorization flow</div>
+      <h1>Authorize Rise_company to connect a creator account</h1>
+      <p class="lead">This page represents the authorization step shown to the creator before any posting is available. The user sees the selected account and the exact scopes before continuing.</p>
+
+      <div class="grid">
+        <div class="card">
+          <h2>Application</h2>
+          <div class="list">
+            <div class="item"><strong>App name</strong><span>Rise_company</span></div>
+            <div class="item"><strong>Requested account</strong><span>@rise_company_demo</span></div>
+            <div class="item"><strong>Redirect URI</strong><span>https://ctryktypa.github.io/content-zavod/callback.html</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Requested permissions</h2>
+          <div class="list">
+            <div class="item"><strong>video.publish</strong><span>Required to submit a creator-approved publish request.</span></div>
+            <div class="item"><strong>video.upload</strong><span>Required to transfer the creator-selected video asset.</span></div>
+            <div class="item"><strong>user.info.basic</strong><span>Required to display the connected TikTok account inside the dashboard.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="notice">Review note: this screen exists to show that account connection and permission grant are explicit user actions before the dashboard allows publishing.</div>
+
+      <div class="btn-row">
+        <a class="btn btn-primary" href="callback.html?code=tt_demo_code_20260401&state=rise_review_state">Approve and continue</a>
+        <a class="btn btn-secondary" href="demo.html">Back to demo overview</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

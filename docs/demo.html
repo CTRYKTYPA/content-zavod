@@ -32,7 +32,7 @@
   <div class="wrap">
     <div class="nav">
       <div class="brand"><span class="mark"></span><span>Rise_company</span></div>
-      <nav class="nav-links"><a href="index.html">Landing</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+      <nav class="nav-links"><a href="index.html">Landing</a><a href="auth.html">OAuth</a><a href="app.html">App</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
     </div>
 
     <section class="hero">
@@ -40,17 +40,19 @@
         <div class="eyebrow"><span class="dot"></span>Interactive review-ready flow</div>
         <h1>TikTok creator posting demo with clear user confirmation</h1>
         <p class="lead">Use this page for the review recording. It shows a creator connecting a TikTok account, editing post metadata, explicitly confirming publication, and seeing the final status.</p>
-        <div class="note">Open landing, privacy, and terms first. Then return here and record the full flow without cuts.</div>
+        <div class="note">Open landing, privacy, and terms first. Then go to the dedicated OAuth page, callback page, and dashboard for the full review flow.</div>
         <div class="note">Change the caption on screen before publishing so the reviewer sees the creator controls the content.</div>
       </div>
       <div class="panel">
         <div class="eyebrow"><span class="dot"></span>Recording order</div>
         <div class="list">
-          <div class="item"><strong>1. Login with TikTok</strong><span>Show that the creator connects their own account through an explicit authorization step.</span></div>
-          <div class="item"><strong>2. Prepare post</strong><span>Show editable caption, hashtags, visibility, and publish settings before submission.</span></div>
-          <div class="item"><strong>3. Confirm publication</strong><span>Click the final confirmation button only after the review screen is visible.</span></div>
-          <div class="item"><strong>4. Track result</strong><span>End the recording on the success state with the returned post reference.</span></div>
+          <div class="item"><strong>1. OAuth page</strong><span>Open the dedicated authorization screen and show the requested scopes before continuing.</span></div>
+          <div class="item"><strong>2. Callback page</strong><span>Show the returned code/state and the connected account loaded into the dashboard session.</span></div>
+          <div class="item"><strong>3. Prepare post</strong><span>Show editable caption, hashtags, visibility, and publish settings before submission.</span></div>
+          <div class="item"><strong>4. Confirm publication</strong><span>Click the final confirmation button only after the review screen is visible.</span></div>
+          <div class="item"><strong>5. Track result</strong><span>End the recording on the success state with the returned post reference.</span></div>
         </div>
+        <div class="btn-row"><a class="btn btn-primary" href="auth.html">Open OAuth page</a><a class="btn btn-secondary" href="app.html">Open dashboard</a></div>
       </div>
     </section>
 

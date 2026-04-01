@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Rise_company creator dashboard for TikTok review flow.">
+  <title>Rise_company | Creator Dashboard</title>
+  <style>
+    :root { --bg:#0b1020; --panel:#121a2f; --line:rgba(148,163,184,.18); --text:#eef4ff; --muted:#9db0d1; --brand:#25f4ee; --accent:#fe2c55; --ok:#7af0b8; --warn:#ffd166; }
+    *{box-sizing:border-box} body{margin:0;font-family:"Segoe UI","Helvetica Neue",sans-serif;color:var(--text);background:radial-gradient(circle at top left,rgba(37,244,238,.12),transparent 25%),radial-gradient(circle at top right,rgba(254,44,85,.12),transparent 20%),linear-gradient(180deg,#08101d 0%,#0b1020 100%)}
+    a{color:var(--brand);text-decoration:none} a:hover{text-decoration:underline}
+    .wrap{width:min(1180px,calc(100% - 32px));margin:0 auto;padding:28px 0 40px}.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:16px}.brand{display:inline-flex;align-items:center;gap:12px;font-weight:700}.mark{width:14px;height:14px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--accent))}
+    .panel{background:linear-gradient(180deg,rgba(18,26,47,.96),rgba(12,18,34,.96));border:1px solid var(--line);border-radius:24px;padding:26px;box-shadow:0 24px 70px rgba(0,0,0,.34)}
+    .toolbar{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:18px}.toolbar h1{font-size:clamp(28px,4vw,44px);line-height:1;margin:0 0 10px;letter-spacing:-.04em}.toolbar p{margin:0;color:var(--muted);font-size:15px;line-height:1.65}.meta{display:grid;gap:8px;min-width:230px}.pill{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--muted);font-size:13px;font-weight:600}.pill.ok{background:linear-gradient(135deg,var(--ok),#d9ffeb);color:#072419;border-color:transparent}
+    .grid{display:grid;grid-template-columns:1.08fr .92fr;gap:18px}.card{padding:22px;border-radius:20px;border:1px solid var(--line);background:rgba(255,255,255,.03)}.card h2{margin:0 0 10px;font-size:22px;letter-spacing:-.02em}.card p{margin:0;color:var(--muted);font-size:14px;line-height:1.65}.list{display:grid;gap:10px;margin-top:16px}.item{padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.03)}.item strong{display:block;margin-bottom:6px;font-size:14px}.item span{font-size:13px;color:var(--muted);line-height:1.55}
+    .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}.field{display:grid;gap:8px}.field label{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)} .field input,.field textarea,.field select{width:100%;padding:14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--text);font:inherit}.field textarea{min-height:120px;resize:vertical}
+    .switch{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.03);margin-top:12px}.switch strong{display:block;margin-bottom:4px;font-size:14px}.switch span{font-size:13px;color:var(--muted)} .toggle{width:50px;height:28px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.1);position:relative}.toggle::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff}.toggle.on{background:rgba(37,244,238,.16);border-color:rgba(37,244,238,.36)}.toggle.on::after{left:25px;background:var(--brand)}
+    .preview{border-radius:20px;border:1px solid var(--line);overflow:hidden;background:#090d16;margin-top:16px}.preview-head{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:13px}.video{aspect-ratio:9/16;background:linear-gradient(145deg,rgba(37,244,238,.18),transparent 32%),linear-gradient(220deg,rgba(254,44,85,.2),transparent 28%),linear-gradient(180deg,#111729,#080d18);display:grid;place-items:center;text-align:center;padding:24px}.video strong{display:block;font-size:22px;margin-bottom:8px}.video span{color:var(--muted);line-height:1.6;max-width:300px}
+    .btn-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:999px;border:1px solid transparent;font-weight:600;font-size:14px;cursor:pointer;text-decoration:none}.btn-primary{background:linear-gradient(135deg,var(--brand),#8afcf4);color:#05111a}.btn-secondary{background:rgba(255,255,255,.04);border-color:var(--line);color:var(--text)}.btn-danger{background:linear-gradient(135deg,var(--accent),#ff819d);color:#fff}
+    .banner{margin-top:16px;padding:14px 16px;border-radius:16px;border:1px solid rgba(122,240,184,.24);background:rgba(122,240,184,.08);color:#dfffee;font-size:14px;line-height:1.6}
+    .status{display:grid;gap:10px;margin-top:16px}.status-item{padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.03);display:flex;justify-content:space-between;align-items:center;gap:16px;color:var(--muted);font-size:14px}.status-item.active{border-color:rgba(255,209,102,.32);background:rgba(255,209,102,.08);color:#ffe9af}.status-item.done{border-color:rgba(122,240,184,.28);background:rgba(122,240,184,.08);color:#dcffef}.status-dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.24)} .status-item.active .status-dot{background:var(--warn)} .status-item.done .status-dot{background:var(--ok)}
+    .success{display:none;margin-top:16px;padding:18px;border-radius:18px;border:1px solid rgba(122,240,184,.28);background:rgba(122,240,184,.08)}.success.show{display:block}.success strong{display:block;margin-bottom:8px;font-size:18px}.success p{margin:0 0 12px;color:#ddfff0}.success code{display:inline-block;padding:4px 8px;border-radius:8px;background:rgba(0,0,0,.26);color:#fff}
+    @media (max-width:980px){.grid,.grid2{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="nav">
+      <div class="brand"><span class="mark"></span><span>Rise_company</span></div>
+      <a href="index.html">Back to landing</a>
+    </div>
+    <div class="panel">
+      <div class="toolbar">
+        <div>
+          <h1>Creator posting dashboard</h1>
+          <p>The creator reviews the connected TikTok account, edits post metadata, explicitly confirms publication, and then tracks the final posting status inside the product UI.</p>
+        </div>
+        <div class="meta">
+          <span class="pill ok" id="accountPill">@rise_company_demo connected</span>
+          <span class="pill" id="publishPill">Awaiting creator confirmation</span>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div>
+          <div class="card">
+            <h2>Connected account and publish settings</h2>
+            <div class="list">
+              <div class="item"><strong>Connected account</strong><span id="accountName">@rise_company_demo</span></div>
+              <div class="item"><strong>Authorized scopes</strong><span>video.publish, video.upload, user.info.basic</span></div>
+              <div class="item"><strong>Publish target</strong><span>The creator can see exactly which TikTok account will receive the post.</span></div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:18px;">
+            <h2>Prepare post</h2>
+            <p>The creator can edit caption, hashtags, and privacy settings before publishing.</p>
+            <div class="grid2">
+              <div class="field"><label for="videoTitle">Video title</label><input id="videoTitle" value="Daily creator workflow demo"></div>
+              <div class="field"><label for="privacy">Privacy setting</label><select id="privacy"><option selected>Followers only</option><option>Public</option><option>Friends</option><option>Only me</option></select></div>
+            </div>
+            <div class="field" style="margin-top:14px;"><label for="caption">Caption</label><textarea id="caption">Behind the scenes of our creator posting workflow. The creator edits this caption before publishing.</textarea></div>
+            <div class="field" style="margin-top:14px;"><label for="hashtags">Hashtags</label><input id="hashtags" value="#creatorworkflow #tiktokreview #contentposting"></div>
+            <div class="switch"><div><strong>Allow comments</strong><span>The creator decides whether comments are enabled for this post.</span></div><div class="toggle on"></div></div>
+            <div class="switch"><div><strong>Allow duet</strong><span>The creator reviews duet settings before publication.</span></div><div class="toggle on"></div></div>
+            <div class="switch"><div><strong>Allow stitch</strong><span>The creator can disable or allow stitch before confirming the post.</span></div><div class="toggle"></div></div>
+            <div class="banner">Review note: edit the caption or hashtags here during the recording so the reviewer can see that metadata is controlled by the creator.</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="preview">
+            <div class="preview-head"><span>Selected media preview</span><span id="previewAccount">@rise_company_demo</span></div>
+            <div class="video"><div><strong>Review demo video</strong><span>Vertical short-form video prepared for explicit creator review before publication.</span></div></div>
+          </div>
+
+          <div class="card" style="margin-top:18px;">
+            <h2>Final confirmation</h2>
+            <p>Publishing starts only after the creator clicks the confirmation button below.</p>
+            <div class="list">
+              <div class="item"><strong>Caption preview</strong><span id="captionPreview">Behind the scenes of our creator posting workflow.</span></div>
+              <div class="item"><strong>Hashtags</strong><span id="hashtagsPreview">#creatorworkflow #tiktokreview #contentposting</span></div>
+              <div class="item"><strong>Privacy</strong><span id="privacyPreview">Followers only</span></div>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-primary" id="refreshPreview">Refresh review data</button>
+              <button class="btn btn-danger" id="confirmPublish">Confirm publication</button>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:18px;">
+            <h2>Publish status</h2>
+            <div class="status">
+              <div class="status-item" id="status1"><span>Upload request created</span><span class="status-dot"></span></div>
+              <div class="status-item" id="status2"><span>Media transferred and validated</span><span class="status-dot"></span></div>
+              <div class="status-item" id="status3"><span>Publish request accepted by platform</span><span class="status-dot"></span></div>
+            </div>
+            <div class="success" id="successBox">
+              <strong>Publish request accepted</strong>
+              <p>The creator-facing dashboard now shows the post as submitted successfully for the selected TikTok account.</p>
+              <p>Returned post reference: <code id="postRef">tt_post_20260401_154210</code></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const account = localStorage.getItem("rise_demo_connected_account") || "@rise_company_demo";
+    document.getElementById("accountName").textContent = account;
+    document.getElementById("previewAccount").textContent = account;
+    document.getElementById("accountPill").textContent = account + " connected";
+    function syncPreview() {
+      document.getElementById("captionPreview").textContent = document.getElementById("caption").value.trim() || "No caption entered";
+      document.getElementById("hashtagsPreview").textContent = document.getElementById("hashtags").value.trim() || "No hashtags entered";
+      document.getElementById("privacyPreview").textContent = document.getElementById("privacy").value;
+    }
+    function resetStatus() {
+      ["status1","status2","status3"].forEach(id => document.getElementById(id).className = "status-item");
+      document.getElementById("successBox").classList.remove("show");
+      document.getElementById("publishPill").textContent = "Awaiting creator confirmation";
+      document.getElementById("publishPill").classList.remove("ok");
+    }
+    document.getElementById("refreshPreview").addEventListener("click", syncPreview);
+    document.getElementById("confirmPublish").addEventListener("click", () => {
+      syncPreview();
+      resetStatus();
+      document.getElementById("publishPill").textContent = "Publishing in progress";
+      ["status1","status2","status3"].forEach((id, i, arr) => setTimeout(() => {
+        const el = document.getElementById(id);
+        el.classList.add("active");
+        if (i > 0) {
+          const prev = document.getElementById(arr[i - 1]);
+          prev.classList.remove("active");
+          prev.classList.add("done");
+        }
+      }, 900 * i));
+      setTimeout(() => {
+        const last = document.getElementById("status3");
+        last.classList.remove("active");
+        last.classList.add("done");
+        const d = new Date();
+        document.getElementById("postRef").textContent = "tt_post_" + d.getFullYear() + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0") + "_" + String(d.getHours()).padStart(2, "0") + String(d.getMinutes()).padStart(2, "0") + String(d.getSeconds()).padStart(2, "0");
+        document.getElementById("successBox").classList.add("show");
+        const pill = document.getElementById("publishPill");
+        pill.textContent = "Publish request accepted";
+        pill.classList.add("ok");
+      }, 3100);
+    });
+    syncPreview();
+  </script>
+</body>
+</html>
