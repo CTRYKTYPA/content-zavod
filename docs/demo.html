@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Interactive TikTok creator posting demo for review.">
+  <title>Rise_company | TikTok Demo Flow</title>
+  <style>
+    :root { --bg:#0b1020; --panel:#121a2f; --panel2:#0f1629; --line:rgba(148,163,184,.18); --text:#eef4ff; --muted:#9db0d1; --brand:#25f4ee; --accent:#fe2c55; --ok:#7af0b8; --warn:#ffd166; }
+    *{box-sizing:border-box} body{margin:0;font-family:"Segoe UI","Helvetica Neue",sans-serif;color:var(--text);background:radial-gradient(circle at top left,rgba(37,244,238,.12),transparent 25%),radial-gradient(circle at top right,rgba(254,44,85,.12),transparent 22%),linear-gradient(180deg,#08101d 0%,#0b1020 50%,#09111b 100%)}
+    a{color:var(--brand);text-decoration:none} a:hover{text-decoration:underline}
+    .wrap{width:min(1180px,calc(100% - 32px));margin:0 auto}.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0 16px}.brand{display:inline-flex;align-items:center;gap:12px;font-weight:700}.mark{width:14px;height:14px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--accent))}
+    .nav-links{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--muted)} .hero,.app{display:grid;gap:20px}.hero{grid-template-columns:.88fr 1.12fr;padding:12px 0 24px}.panel{background:linear-gradient(180deg,rgba(18,26,47,.96),rgba(12,18,34,.96));border:1px solid var(--line);border-radius:24px;padding:26px;box-shadow:0 24px 70px rgba(0,0,0,.34)}
+    .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:var(--brand);margin-bottom:14px}.dot{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+    h1{font-size:clamp(32px,4.8vw,58px);line-height:.97;margin:0 0 14px;letter-spacing:-.04em}.lead,.muted{color:var(--muted);line-height:1.65}.lead{font-size:16px;margin:0 0 16px}.note{margin-top:10px;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--muted);font-size:14px;line-height:1.6}
+    .btn-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:999px;border:1px solid transparent;font-weight:600;font-size:14px;cursor:pointer;text-decoration:none}.btn-primary{background:linear-gradient(135deg,var(--brand),#8afcf4);color:#05111a}.btn-secondary{background:rgba(255,255,255,.04);border-color:var(--line);color:var(--text)}.btn-danger{background:linear-gradient(135deg,var(--accent),#ff819d);color:#fff}
+    .app{grid-template-columns:260px 1fr;padding-bottom:36px}.sidebar{position:sticky;top:16px;height:fit-content}.side-title{margin:0 0 12px;font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:var(--muted)}
+    .step{padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.03);margin-bottom:12px;cursor:pointer}.step strong{display:block;margin-bottom:6px;font-size:15px}.step span{font-size:13px;color:var(--muted);line-height:1.55}.step.active{border-color:rgba(37,244,238,.42);background:rgba(37,244,238,.08)}.step.done{border-color:rgba(122,240,184,.34)}
+    .toolbar{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:18px}.toolbar h2{margin:0 0 8px;font-size:28px;letter-spacing:-.03em}.toolbar p{margin:0;color:var(--muted);font-size:14px;line-height:1.6;max-width:720px}.meta{display:grid;gap:8px;min-width:220px}.pill{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--muted);font-size:13px;font-weight:600}.pill.ok{background:linear-gradient(135deg,var(--ok),#d9ffeb);color:#072419;border-color:transparent}
+    .screen{display:none;gap:18px}.screen.active{display:grid}.split{display:grid;grid-template-columns:1.08fr .92fr;gap:18px}.card{padding:22px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(17,28,51,.95),rgba(11,18,34,.96))}.card h3{margin:0 0 10px;font-size:22px;letter-spacing:-.02em}.card p{margin:0;color:var(--muted);font-size:14px;line-height:1.65}
+    .list{display:grid;gap:10px;margin-top:16px}.item{padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.03)}.item strong{display:block;margin-bottom:6px;font-size:14px}.item span{font-size:13px;color:var(--muted);line-height:1.55}
+    .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}.field{display:grid;gap:8px}.field label{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)} .field input,.field textarea,.field select{width:100%;padding:14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--text);font:inherit}.field textarea{min-height:120px;resize:vertical}
+    .switch{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.03);margin-top:12px}.switch strong{display:block;margin-bottom:4px;font-size:14px}.switch span{font-size:13px;color:var(--muted)} .toggle{width:50px;height:28px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.1);position:relative}.toggle::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff}.toggle.on{background:rgba(37,244,238,.16);border-color:rgba(37,244,238,.36)}.toggle.on::after{left:25px;background:var(--brand)}
+    .preview{border-radius:20px;border:1px solid var(--line);overflow:hidden;background:#090d16}.preview-head{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:13px}.video{aspect-ratio:9/16;background:linear-gradient(145deg,rgba(37,244,238,.18),transparent 32%),linear-gradient(220deg,rgba(254,44,85,.2),transparent 28%),linear-gradient(180deg,#111729,#080d18);display:grid;place-items:center;text-align:center;padding:24px}.video strong{display:block;font-size:22px;margin-bottom:8px}.video span{color:var(--muted);line-height:1.6;max-width:300px}
+    .banner{margin-top:16px;padding:14px 16px;border-radius:16px;border:1px solid rgba(122,240,184,.24);background:rgba(122,240,184,.08);color:#dfffee;font-size:14px;line-height:1.6}.status{display:grid;gap:10px;margin-top:16px}.status-item{padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.03);display:flex;justify-content:space-between;align-items:center;gap:16px;color:var(--muted);font-size:14px}.status-item.active{border-color:rgba(255,209,102,.32);background:rgba(255,209,102,.08);color:#ffe9af}.status-item.done{border-color:rgba(122,240,184,.28);background:rgba(122,240,184,.08);color:#dcffef}.status-dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.24)} .status-item.active .status-dot{background:var(--warn)} .status-item.done .status-dot{background:var(--ok)}
+    .success{display:none;margin-top:16px;padding:18px;border-radius:18px;border:1px solid rgba(122,240,184,.28);background:rgba(122,240,184,.08)}.success.show{display:block}.success strong{display:block;margin-bottom:8px;font-size:18px}.success p{margin:0 0 12px;color:#ddfff0}.success code{display:inline-block;padding:4px 8px;border-radius:8px;background:rgba(0,0,0,.26);color:#fff}
+    .modal-backdrop{position:fixed;inset:0;background:rgba(3,8,16,.72);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:24px}.modal-backdrop.show{display:flex}.modal{width:min(540px,100%);padding:22px;border-radius:24px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(17,28,51,.98),rgba(9,16,30,.98))}.modal h3{margin:0 0 10px;font-size:24px}.modal p{margin:0;color:var(--muted);line-height:1.65}.oauth{margin-top:18px;padding:18px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.03)} .oauth .item{margin-bottom:10px}
+    @media (max-width:980px){.hero,.app,.split,.grid2{grid-template-columns:1fr}.sidebar{position:static}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="nav">
+      <div class="brand"><span class="mark"></span><span>Rise_company</span></div>
+      <nav class="nav-links"><a href="index.html">Landing</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+    </div>
+
+    <section class="hero">
+      <div class="panel">
+        <div class="eyebrow"><span class="dot"></span>Interactive review-ready flow</div>
+        <h1>TikTok creator posting demo with clear user confirmation</h1>
+        <p class="lead">Use this page for the review recording. It shows a creator connecting a TikTok account, editing post metadata, explicitly confirming publication, and seeing the final status.</p>
+        <div class="note">Open landing, privacy, and terms first. Then return here and record the full flow without cuts.</div>
+        <div class="note">Change the caption on screen before publishing so the reviewer sees the creator controls the content.</div>
+      </div>
+      <div class="panel">
+        <div class="eyebrow"><span class="dot"></span>Recording order</div>
+        <div class="list">
+          <div class="item"><strong>1. Login with TikTok</strong><span>Show that the creator connects their own account through an explicit authorization step.</span></div>
+          <div class="item"><strong>2. Prepare post</strong><span>Show editable caption, hashtags, visibility, and publish settings before submission.</span></div>
+          <div class="item"><strong>3. Confirm publication</strong><span>Click the final confirmation button only after the review screen is visible.</span></div>
+          <div class="item"><strong>4. Track result</strong><span>End the recording on the success state with the returned post reference.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="app">
+      <aside class="panel sidebar">
+        <p class="side-title">Product flow</p>
+        <div class="step active" data-step-nav="1"><strong>1. Login with TikTok</strong><span>Creator connects their own TikTok account.</span></div>
+        <div class="step" data-step-nav="2"><strong>2. Connected account</strong><span>Selected account and scopes are visible.</span></div>
+        <div class="step" data-step-nav="3"><strong>3. Prepare post</strong><span>Caption, hashtags, privacy, and settings are editable.</span></div>
+        <div class="step" data-step-nav="4"><strong>4. Confirm publication</strong><span>The creator explicitly approves the request.</span></div>
+        <div class="step" data-step-nav="5"><strong>5. Track result</strong><span>Dashboard shows progress and final accepted status.</span></div>
+      </aside>
+
+      <main class="panel">
+        <div class="toolbar">
+          <div>
+            <h2 id="screenTitle">Login with TikTok</h2>
+            <p id="screenSubtitle">Start by connecting the creator's own TikTok account. This makes the ownership and permission flow explicit for review.</p>
+          </div>
+          <div class="meta">
+            <span class="pill" id="connectionPill">TikTok not connected</span>
+            <span class="pill" id="publishPill">No publish request yet</span>
+          </div>
+        </div>
+
+        <section class="screen active" data-screen="1">
+          <div class="split">
+            <div class="card">
+              <h3>Connect a creator account</h3>
+              <p>The creator initiates the connection flow and grants access only for their own account. Posting is not available until the TikTok account is explicitly connected.</p>
+              <div class="banner">Review note: this screen demonstrates that account connection is separate from publishing and requires a user action.</div>
+              <div class="btn-row"><button class="btn btn-primary" id="openOauth">Login with TikTok</button><a class="btn btn-secondary" href="index.html">Back to landing</a></div>
+            </div>
+            <div class="card">
+              <h3>Connection details visible to the user</h3>
+              <div class="list">
+                <div class="item"><strong>Visible account selection</strong><span>The chosen TikTok account is displayed before any post is submitted.</span></div>
+                <div class="item"><strong>Explicit permission grant</strong><span>The demo OAuth modal shows the permission list before continuing.</span></div>
+                <div class="item"><strong>No background publishing</strong><span>The user must continue through separate prepare and confirm steps.</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen" data-screen="2">
+          <div class="split">
+            <div class="card">
+              <h3>Connected creator account</h3>
+              <p>The dashboard shows the connected TikTok account and the granted permissions before the creator proceeds to post preparation.</p>
+              <div class="list">
+                <div class="item"><strong>Connected account</strong><span id="accountDisplay">@rise_company_demo</span></div>
+                <div class="item"><strong>App permissions</strong><span>video.publish, video.upload, user.info.basic</span></div>
+                <div class="item"><strong>Connection status</strong><span>Active and ready for a user-controlled publish request.</span></div>
+              </div>
+              <div class="btn-row"><button class="btn btn-primary" id="toEditor">Continue to post editor</button><button class="btn btn-secondary" data-go="1">Back</button></div>
+            </div>
+            <div class="card">
+              <h3>Why this step matters</h3>
+              <div class="list">
+                <div class="item"><strong>User ownership is clear</strong><span>The creator can see which TikTok account is connected before creating the post.</span></div>
+                <div class="item"><strong>Permissions are scoped</strong><span>The access list is visible and publish capability is shown as an account-level permission.</span></div>
+                <div class="item"><strong>Publishing is still pending</strong><span>No video is sent until the creator moves to the next step and confirms later.</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen" data-screen="3">
+          <div class="split">
+            <div class="card">
+              <h3>Prepare TikTok post</h3>
+              <p>The creator reviews the selected video, edits caption and hashtags, and checks privacy settings before any publish request is sent.</p>
+              <div class="grid2">
+                <div class="field"><label for="videoTitle">Video title</label><input id="videoTitle" value="Daily creator workflow demo"></div>
+                <div class="field"><label for="videoSource">Video source URL</label><input id="videoSource" value="https://cdn.rise-company.example/videos/review-demo.mp4"></div>
+              </div>
+              <div class="field" style="margin-top:14px;"><label for="caption">Caption</label><textarea id="caption">Behind the scenes of our creator posting workflow. The creator edits this caption before publishing.</textarea></div>
+              <div class="grid2">
+                <div class="field"><label for="hashtags">Hashtags</label><input id="hashtags" value="#creatorworkflow #tiktokreview #contentposting"></div>
+                <div class="field"><label for="privacy">Privacy setting</label><select id="privacy"><option selected>Followers only</option><option>Public</option><option>Friends</option><option>Only me</option></select></div>
+              </div>
+              <div class="switch"><div><strong>Allow comments</strong><span>The creator controls whether comments are enabled for this post.</span></div><div class="toggle on"></div></div>
+              <div class="switch"><div><strong>Allow duet</strong><span>The creator reviews duet settings before publication.</span></div><div class="toggle on"></div></div>
+              <div class="switch"><div><strong>Allow stitch</strong><span>The creator can disable or allow stitch before confirming the post.</span></div><div class="toggle"></div></div>
+              <div class="btn-row"><button class="btn btn-primary" id="toReview">Review publish request</button><button class="btn btn-secondary" data-go="2">Back</button></div>
+            </div>
+            <div class="preview">
+              <div class="preview-head"><span>Selected media preview</span><span id="previewAccount">@rise_company_demo</span></div>
+              <div class="video"><div><strong>Review demo video</strong><span>Vertical short-form video prepared for explicit creator review before publication.</span></div></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen" data-screen="4">
+          <div class="split">
+            <div class="card">
+              <h3>Final confirmation</h3>
+              <p>The creator reviews the final payload and explicitly approves the post. This is the last user action before the publish request is created.</p>
+              <div class="list">
+                <div class="item"><strong>Target account</strong><span id="reviewAccount">@rise_company_demo</span></div>
+                <div class="item"><strong>Caption preview</strong><span id="reviewCaption">Behind the scenes of our creator posting workflow.</span></div>
+                <div class="item"><strong>Hashtags</strong><span id="reviewHashtags">#creatorworkflow #tiktokreview #contentposting</span></div>
+                <div class="item"><strong>Privacy</strong><span id="reviewPrivacy">Followers only</span></div>
+              </div>
+              <div class="banner">Review note: publication begins only after clicking the explicit confirmation button below.</div>
+              <div class="btn-row"><button class="btn btn-danger" id="confirmPublish">Confirm publication</button><button class="btn btn-secondary" data-go="3">Back to editor</button></div>
+            </div>
+            <div class="card">
+              <h3>Pre-flight checks</h3>
+              <div class="list">
+                <div class="item"><strong>Account selected</strong><span>Yes, the creator can see the exact TikTok account for the request.</span></div>
+                <div class="item"><strong>Metadata editable</strong><span>Yes, caption, hashtags, and privacy were editable in the previous step.</span></div>
+                <div class="item"><strong>Explicit publish action</strong><span>Required. No request is sent until the confirmation button is pressed.</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen" data-screen="5">
+          <div class="split">
+            <div class="card">
+              <h3>Publish status</h3>
+              <p>The dashboard displays progress after the creator confirms publication and then shows the final accepted result.</p>
+              <div class="status">
+                <div class="status-item" id="status1"><span>Upload request created</span><span class="status-dot"></span></div>
+                <div class="status-item" id="status2"><span>Media transferred and validated</span><span class="status-dot"></span></div>
+                <div class="status-item" id="status3"><span>Publish request accepted by platform</span><span class="status-dot"></span></div>
+              </div>
+              <div class="success" id="successBox">
+                <strong>Publish request accepted</strong>
+                <p>The creator-facing dashboard now shows the post as submitted successfully for the selected TikTok account.</p>
+                <p>Returned post reference: <code id="postRef">tt_post_20260401_154210</code></p>
+              </div>
+              <div class="btn-row"><button class="btn btn-primary" id="restartFlow">Restart demo</button><a class="btn btn-secondary" href="privacy.html">Open privacy policy</a></div>
+            </div>
+            <div class="card">
+              <h3>What to say in the review</h3>
+              <div class="list">
+                <div class="item"><strong>Connection is user initiated</strong><span>The creator signs in with TikTok and connects only their own account.</span></div>
+                <div class="item"><strong>Post data is editable</strong><span>The creator reviews and edits caption, hashtags, and privacy before submission.</span></div>
+                <div class="item"><strong>Publishing is explicitly confirmed</strong><span>The publish request is sent only after the creator clicks the final confirmation button.</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="oauthModal">
+    <div class="modal">
+      <h3>Authorize with TikTok</h3>
+      <p>This review demo simulates the account connection step and shows the permissions that are granted before publishing is available.</p>
+      <div class="oauth">
+        <div class="item"><strong>Selected account</strong><span>@rise_company_demo</span></div>
+        <div class="item"><strong>Granted permissions</strong><span>video.publish, video.upload, user.info.basic</span></div>
+        <div class="item"><strong>Account type</strong><span>Owned creator account</span></div>
+      </div>
+      <div class="btn-row"><button class="btn btn-primary" id="approveOauth">Approve and continue</button><button class="btn btn-secondary" id="cancelOauth">Cancel</button></div>
+    </div>
+  </div>
+
+  <script>
+    const meta={1:["Login with TikTok","Start by connecting the creator's own TikTok account. This makes the ownership and permission flow explicit for review."],2:["Connected account","The selected account and granted permissions are visible before the creator moves into post preparation."],3:["Prepare post","This step shows editable metadata, privacy controls, and the selected media before any publish request is sent."],4:["Confirm publication","The creator sees the final payload and explicitly confirms publication. No post is sent before this action."],5:["Track result","The dashboard shows publish progress and the final accepted result after the creator confirms publication."]};
+    const screens=[...document.querySelectorAll(".screen")],steps=[...document.querySelectorAll("[data-step-nav]")];
+    const title=document.getElementById("screenTitle"),subtitle=document.getElementById("screenSubtitle"),connection=document.getElementById("connectionPill"),publish=document.getElementById("publishPill"),modal=document.getElementById("oauthModal"),success=document.getElementById("successBox"),postRef=document.getElementById("postRef");
+    let current=1,unlocked=1;
+    function setStep(step){current=step;screens.forEach(x=>x.classList.toggle("active",Number(x.dataset.screen)===step));steps.forEach(x=>{const n=Number(x.dataset.stepNav);x.classList.toggle("active",n===step);x.classList.toggle("done",n<step||n<=unlocked&&n!==step)});title.textContent=meta[step][0];subtitle.textContent=meta[step][1]}
+    function go(step){unlocked=Math.max(unlocked,step);setStep(step)}
+    steps.forEach(x=>x.addEventListener("click",()=>{const n=Number(x.dataset.stepNav);if(n<=unlocked)setStep(n)}));
+    document.querySelectorAll("[data-go]").forEach(x=>x.addEventListener("click",()=>setStep(Number(x.dataset.go))));
+    document.getElementById("openOauth").addEventListener("click",()=>modal.classList.add("show"));
+    document.getElementById("cancelOauth").addEventListener("click",()=>modal.classList.remove("show"));
+    document.getElementById("approveOauth").addEventListener("click",()=>{modal.classList.remove("show");connection.textContent="TikTok connected";connection.classList.add("ok");go(2)});
+    document.getElementById("toEditor").addEventListener("click",()=>go(3));
+    document.getElementById("toReview").addEventListener("click",()=>{document.getElementById("reviewCaption").textContent=document.getElementById("caption").value.trim()||"No caption entered";document.getElementById("reviewHashtags").textContent=document.getElementById("hashtags").value.trim()||"No hashtags entered";document.getElementById("reviewPrivacy").textContent=document.getElementById("privacy").value;go(4)});
+    function resetStatus(){["status1","status2","status3"].forEach(id=>document.getElementById(id).className="status-item");success.classList.remove("show");publish.textContent="No publish request yet";publish.classList.remove("ok")}
+    document.getElementById("confirmPublish").addEventListener("click",()=>{go(5);resetStatus();publish.textContent="Publishing in progress";["status1","status2","status3"].forEach((id,i,arr)=>setTimeout(()=>{const el=document.getElementById(id);el.classList.add("active");if(i>0){const prev=document.getElementById(arr[i-1]);prev.classList.remove("active");prev.classList.add("done")}},900*i));setTimeout(()=>{const last=document.getElementById("status3");last.classList.remove("active");last.classList.add("done");const d=new Date();postRef.textContent="tt_post_"+d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0")+"_"+String(d.getHours()).padStart(2,"0")+String(d.getMinutes()).padStart(2,"0")+String(d.getSeconds()).padStart(2,"0");success.classList.add("show");publish.textContent="Publish request accepted";publish.classList.add("ok")},3100)});
+    document.getElementById("restartFlow").addEventListener("click",()=>{unlocked=1;connection.textContent="TikTok not connected";connection.classList.remove("ok");resetStatus();setStep(1)});
+    setStep(1);
+  </script>
+</body>
+</html>
